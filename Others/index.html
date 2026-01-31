@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="stylesheet" href="https://pyscript.net/latest/pyscript.css" />
+    <script defer src="https://pyscript.net/latest/pyscript.js"></script>
+    <script src="https://cdn.jsdelivr.net/pyodide/dev/full/pyodide.js"></script>
+    <title>Face Recognition System</title>
+  </head>
+  <body>
+    <div id="container">
+      <h1>Face Recognition System</h1>
+      <p>Upload an image of a face to classify:</p>
+      <input type="file" id="image-input" accept="image/*">
+      <button id="classify-button">Classify</button>
+      
+      <p id="result"></p>
+      <py-config>
+        packages = [
+          "opencv-python"
+        ]
+        </py-config>
+      <py-script>
+        import cv2
+
+face_cascade = cv2.CascadeClassifier('C:\\Users\\Adi\\Desktop\\codes\\Projects\\Face_recognition\\haarcascade_frontalface_default.xml')
+
+img = cv2.imread('test.jpg')
+
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+faces = face_cascade.detectMultiScale(gray, 1.1, 4)
+
+for(x, y, w, h) in faces:
+    cv2.rectangle(img, (x, y), (x+w, y+h), (255, 0, 0), 2)
+
+cv2.imshow('img', img)
+cv2.waitKey()
+
+      </py-script>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
